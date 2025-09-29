@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Cuaca Indonesia</title>
+    <link rel="stylesheet" href="styling.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🌤️ Dashboard Cuaca Indonesia</h1>
+            <p>Informasi cuaca terkini dan prakiraan untuk seluruh Indonesia</p>
+        </header>
+
+        <div class="controls">
+            <div class="search-container">
+                <input type="text" 
+                       class="search-input" 
+                       placeholder="Cari kota atau lokasi..." 
+                       aria-label="Pencarian lokasi">
+                <div class="suggestions hidden" role="listbox"></div>
+            </div>
+            
+            <button class="btn btn-location" 
+                    onclick="getCurrentLocation()" 
+                    title="Gunakan lokasi saat ini">
+                📍 Lokasi Saya
+            </button>
+            
+            <button class="btn" 
+                    onclick="toggleUnit()" 
+                    id="unitToggle" 
+                    title="Ubah satuan suhu">
+                °C
+            </button>
+        </div>
+
+        <div id="errorMessage" class="error hidden" role="alert"></div>
+
+        <main class="main-weather" id="mainWeather">
+            <div class="loading">
+                <div class="spinner" aria-label="Memuat data cuaca"></div>
+            </div>
+        </main>
+
+        <section class="forecast-container" id="forecastContainer">
+            <h2>Prakiraan 5 Hari</h2>
+            <div class="forecast-grid" id="forecastGrid">
+                <div class="loading">
+                    <div class="spinner" aria-label="Memuat prakiraan cuaca"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="hourly-container" id="hourlyContainer">
+            <h2>Prakiraan Per Jam (24 Jam)</h2>
+            <div class="hourly-scroll" id="hourlyScroll">
+                <div class="loading">
+                    <div class="spinner" aria-label="Memuat prakiraan per jam"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="favorites">
+            <h2>Lokasi Favorit</h2>
+            <div class="favorites-grid" id="favoritesGrid">
+                <p>Belum ada lokasi favorit. Tambahkan lokasi dengan mencari dan mengklik tombol ⭐</p>
+            </div>
+        </section>
+
+        <section class="additional-info">
+            <h2>Informasi Tambahan</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>🌅 Matahari Terbit & Terbenam</h3>
+                    <div id="sunInfo" class="sun-info">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <h3>🌙 Fase Bulan</h3>
+                    <div id="moonInfo" class="moon-info">
+                        <div class="moon-phase">🌓 Bulan Separuh</div>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <h3>💨 Kualitas Udara</h3>
+                    <div id="airQuality" class="air-quality">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
